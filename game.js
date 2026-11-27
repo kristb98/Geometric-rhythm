@@ -1335,6 +1335,47 @@ bindEl('feedback-btn', () => {
 bindEl('feedback-close-btn', () => document.getElementById('feedback-overlay').classList.add('hidden'));
 bindEl('feedback-ext-btn', () => window.open('https://docs.google.com/forms/d/e/1FAIpQLSfHtF4FDY2DHXI8NNPhvM4j6tvYzHIWeBlbGw7Aly58lAXVkA/viewform', '_blank'));
 
+// Installable app (PWA): hold the browser's install prompt until the player
+// taps the menu button. Browsers that don't support it simply never see it.
+let installPromptEvent = null;
+const installBtn = document.getElementById('install-btn');
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+function refreshInstallButton() {
+    if (!installBtn) return;
+    const show = Boolean(installPromptEvent) && !isStandalone();
+    installBtn.classList.toggle('hidden', !show);
+}
+
+window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPromptEvent = event;
+    refreshInstallButton();
+});
+
+window.addEventListener('appinstalled', () => {
+    installPromptEvent = null;
+    refreshInstallButton();
+    flash('Installed! Launch from your home screen.');
+});
+
+if (installBtn) {
+    installBtn.onclick = async () => {
+        if (!installPromptEvent) return;
+        installPromptEvent.prompt();
+        const result = await installPromptEvent.userChoice;
+        installPromptEvent = null;
+        refreshInstallButton();
+        if (result.outcome !== 'accepted') flash('Install cancelled.');
+    };
+}
+refreshInstallButton();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
 
 
 // Player Icon Drawing

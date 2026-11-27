@@ -357,6 +357,18 @@ kbd {
 
 .menu-buttons button.btn--primary:hover { filter: brightness(1.07); }
 
+.menu-buttons button.btn--install {
+    background: rgba(57, 255, 20, .09);
+    border-color: rgba(57, 255, 20, .45);
+    color: #b9ff9f;
+}
+
+.menu-buttons button.btn--install:hover {
+    background: rgba(57, 255, 20, .16);
+    border-color: rgba(57, 255, 20, .8);
+    color: #e2ffd6;
+}
+
 /* ------------------------------------------------------------ screen head */
 
 .screen-head {
