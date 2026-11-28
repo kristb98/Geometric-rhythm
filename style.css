@@ -795,3 +795,30 @@ button:focus-visible, select:focus-visible, a:focus-visible {
     }
 }
 
+
+/* Museum badge — fixed at the top edge, links back to the portfolio */
+.museum-btn {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #131110;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.museum-btn:hover,
+.museum-btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+.museum-btn img {
+    width: 26px;
+    height: 26px;
+    display: block;
+    border-radius: 6px;
+}
